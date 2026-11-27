@@ -1,5 +1,7 @@
 import React from 'react';
 import { BookMarked, BookOpen, CalendarDays, Dumbbell, FolderSearch, SlidersHorizontal } from 'lucide-react';
+import { FullscreenButton } from './FullscreenToggle';
+import { PWAInstallButton } from './PWAInstallButton';
 
 export type AppView = 'cases' | 'play' | 'daily' | 'practice' | 'glossary' | 'archive';
 
@@ -20,7 +22,7 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate, onOpenSe
 
   return (
     <header className="sticky top-0 z-30 h-14 border-b border-[#DED4C3] dark:border-[#3A312A] bg-[#F7F3EA]/95 dark:bg-[#161311]/95 backdrop-blur-md">
-      <div className="max-w-6xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-8">
+      <div className="max-w-6xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4 sm:gap-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <button
           type="button"
@@ -30,7 +32,7 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate, onOpenSe
           Satz-Detektiv
         </button>
 
-        {/* Zone 2: 4 concise single-line nav links (desktop/tablet) */}
+        {/* Zone 2: Concise single-line nav links (desktop/tablet) */}
         <nav className="hidden md:flex items-center gap-6" aria-label="Hauptnavigation">
           {navItems.map((item) => {
             const isActive =
@@ -52,15 +54,18 @@ export const Header: React.FC<HeaderProps> = ({ activeView, onNavigate, onOpenSe
           })}
         </nav>
 
-        {/* Zone 3: 1 primary utility action */}
-        <div className="shrink-0">
+        {/* Zone 3: Utility actions (Install, Fullscreen, Settings) */}
+        <div className="flex items-center gap-2 shrink-0">
+          <PWAInstallButton compact />
+          <FullscreenButton variant="header" />
           <button
             type="button"
             onClick={onOpenSettings}
-            className="min-h-[40px] px-3.5 py-2 rounded-lg border border-[#DED4C3] dark:border-[#3A312A] bg-[#FFFDF8] dark:bg-[#221D19] text-xs font-semibold text-[#241C16] dark:text-[#F2ECE1] hover:bg-[#EFE8DA] dark:hover:bg-[#2B241F] inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+            aria-label="Optionen"
+            className="min-h-[40px] px-2.5 sm:px-3.5 py-2 rounded-lg border border-[#DED4C3] dark:border-[#3A312A] bg-[#FFFDF8] dark:bg-[#221D19] text-xs font-semibold text-[#241C16] dark:text-[#F2ECE1] hover:bg-[#EFE8DA] dark:hover:bg-[#2B241F] inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
           >
             <SlidersHorizontal className="w-4 h-4 text-[#9B2C2C] dark:text-[#E06C65]" aria-hidden="true" />
-            <span>Optionen</span>
+            <span className="hidden sm:inline">Optionen</span>
           </button>
         </div>
       </div>

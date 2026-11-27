@@ -2,6 +2,7 @@ import React from 'react';
 import { Moon, Sun, Volume2, VolumeX, X } from 'lucide-react';
 import { PlayerProgress } from '../../core/types';
 import { LegalTab } from './LegalModal';
+import { FullscreenButton } from './FullscreenToggle';
 import { PWAInstallButton } from './PWAInstallButton';
 
 interface SettingsModalProps {
@@ -94,6 +95,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               className="w-5 h-5 accent-[#9B2C2C] cursor-pointer"
             />
           </label>
+
+          <div className="pt-1">
+            <FullscreenButton variant="settings" />
+          </div>
         </div>
 
         {/* Audio Controls (separate music & SFX) */}
